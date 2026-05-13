@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin:0; padding:16px; background:#F7F8FC; font-family:'Poppins',sans-serif; }
+  .section { margin-bottom:14px; }
+  .label { font-size:10px;color:#98A1B4;text-transform:uppercase;letter-spacing:0.5px;font-weight:500;margin-bottom:6px; }
+  .row { display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap; }
+  .radius-box { background:#1E4A8A;display:flex;align-items:center;justify-content:center;color:white;font-size:10px;font-weight:600;width:52px;height:52px; }
+  .sp-bar { background:#ADC6FF;height:12px;border-radius:3px; }
+  .sp-label { font-size:10px;color:#5A5F70;margin-top:3px;text-align:center; }
+</style>
+</head>
+<body>
+  <div class="section">
+    <div class="label">Corner Radius</div>
+    <div class="row">
+      <div><div class="radius-box" style="border-radius:6px;">6</div><div class="sp-label">Badge</div></div>
+      <div><div class="radius-box" style="border-radius:8px;">8</div><div class="sp-label">sm</div></div>
+      <div><div class="radius-box" style="border-radius:16px;">16</div><div class="sp-label">Default</div></div>
+      <div><div class="radius-box" style="border-radius:24px;">24</div><div class="sp-label">Large</div></div>
+      <div><div class="radius-box" style="border-radius:28px;">28</div><div class="sp-label">Chip</div></div>
+      <div><div class="radius-box" style="border-radius:999px;width:52px;">∞</div><div class="sp-label">Full</div></div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="label">Spacing Scale</div>
+    <div style="display:flex;flex-direction:column;gap:4px;">
+      <div style="display:flex;align-items:center;gap:8px;"><div class="sp-bar" style="width:4px;"></div><span style="font-size:10px;color:#5A5F70;">4px — space-1</span></div>
+      <div style="display:flex;align-items:center;gap:8px;"><div class="sp-bar" style="width:8px;"></div><span style="font-size:10px;color:#5A5F70;">8px — space-2</span></div>
+      <div style="display:flex;align-items:center;gap:8px;"><div class="sp-bar" style="width:12px;"></div><span style="font-size:10px;color:#5A5F70;">12px — space-3</span></div>
+      <div style="display:flex;align-items:center;gap:8px;"><div class="sp-bar" style="width:16px;"></div><span style="font-size:10px;color:#5A5F70;">16px — space-4</span></div>
+      <div style="display:flex;align-items:center;gap:8px;"><div class="sp-bar" style="width:20px;"></div><span style="font-size:10px;color:#5A5F70;">20px — space-5 (default)</span></div>
+      <div style="display:flex;align-items:center;gap:8px;"><div class="sp-bar" style="width:24px;"></div><span style="font-size:10px;color:#5A5F70;">24px — space-6</span></div>
+      <div style="display:flex;align-items:center;gap:8px;"><div class="sp-bar" style="width:32px;"></div><span style="font-size:10px;color:#5A5F70;">32px — space-8</span></div>
+      <div style="display:flex;align-items:center;gap:8px;"><div class="sp-bar" style="width:48px;"></div><span style="font-size:10px;color:#5A5F70;">48px — space-12 (btn height)</span></div>
+    </div>
+  </div>
+</body></html>

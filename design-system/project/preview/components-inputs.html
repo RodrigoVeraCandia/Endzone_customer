@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin:0; padding:16px; background:#F7F8FC; font-family:'Poppins',sans-serif; }
+  .field-wrap { margin-bottom:10px; }
+  .field { display:flex; flex-direction:column; }
+  .field label { font-size:11px; font-weight:500; color:#5A5F70; margin-bottom:4px; }
+  .field input { background:#FFFFFF; border:1.5px solid #C4C6D0; border-radius:16px; padding:14px 16px; font-family:'Poppins',sans-serif; font-size:14px; color:#0F1115; outline:none; }
+  .field input::placeholder { color:#98A1B4; }
+  .field input:focus { border-color:#1E4A8A; border-width:2px; }
+  .field-focused input { border-color:#1E4A8A; border-width:2px; background:#FFFFFF; }
+  .field-error input  { border-color:#BA1A1A; border-width:2px; background:#FFFFFF; }
+  .helper { font-size:11px; margin-top:3px; padding-left:4px; }
+</style>
+</head>
+<body>
+  <div class="field-wrap">
+    <div class="field">
+      <label>Subdomain</label>
+      <input type="text" placeholder="your-company" />
+    </div>
+  </div>
+  <div class="field-wrap field-focused">
+    <div class="field">
+      <label>Tracking Number</label>
+      <input type="text" value="SHP-2024-00192" />
+      <span class="helper" style="color:#1E4A8A;">SHP-2024-00192.shipedge.com</span>
+    </div>
+  </div>
+  <div class="field-wrap field-error">
+    <div class="field">
+      <label>Email</label>
+      <input type="text" value="invalid-email" />
+      <span class="helper" style="color:#BA1A1A;">Enter a valid email address</span>
+    </div>
+  </div>
+</body></html>

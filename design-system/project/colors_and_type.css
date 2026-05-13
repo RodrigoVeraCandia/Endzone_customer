@@ -1,0 +1,343 @@
+/* ============================================================
+   ENDZONE DESIGN SYSTEM — colors_and_type.css
+   Altacrest Systems
+   ============================================================ */
+
+/* ---- Web Fonts ---- */
+@font-face {
+  font-family: 'Comfortaa';
+  src: url('fonts/Comfortaa-Light.ttf') format('truetype');
+  font-weight: 300;
+}
+@font-face {
+  font-family: 'Comfortaa';
+  src: url('fonts/Comfortaa-Regular.ttf') format('truetype');
+  font-weight: 400;
+}
+@font-face {
+  font-family: 'Comfortaa';
+  src: url('fonts/Comfortaa-Medium.ttf') format('truetype');
+  font-weight: 500;
+}
+@font-face {
+  font-family: 'Comfortaa';
+  src: url('fonts/Comfortaa-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+}
+@font-face {
+  font-family: 'Comfortaa';
+  src: url('fonts/Comfortaa-Bold.ttf') format('truetype');
+  font-weight: 700;
+}
+
+@font-face {
+  font-family: 'Poppins';
+  src: url('fonts/Poppins-Regular.ttf') format('truetype');
+  font-weight: 400;
+}
+@font-face {
+  font-family: 'Poppins';
+  src: url('fonts/Poppins-Medium.ttf') format('truetype');
+  font-weight: 500;
+}
+@font-face {
+  font-family: 'Poppins';
+  src: url('fonts/Poppins-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+}
+@font-face {
+  font-family: 'Poppins';
+  src: url('fonts/Poppins-Bold.ttf') format('truetype');
+  font-weight: 700;
+}
+
+/* ============================================================
+   BASE COLOR TOKENS
+   ============================================================ */
+:root {
+  /* --- Brand / Primary palette --- */
+  --color-primary:            #1E4A8A;  /* M3 primary seed */
+  --color-primary-brand:      #123368;  /* Legacy brand primary */
+  --color-primary-dark:       #0F1D3A;  /* Gradient start */
+  --color-primary-mid:        #274381;  /* Gradient end */
+  --color-primary-sky:        #DDE8FF;  /* Light primary tint, chip bg */
+  --color-on-primary:         #FFFFFF;
+
+  /* --- Primary Container --- */
+  --color-primary-container:  #ADC6FF;
+  --color-on-primary-container: #001A41;
+
+  /* --- Secondary (Teal) --- */
+  --color-secondary:          #1B9AAA;
+  --color-on-secondary:       #FFFFFF;
+
+  /* --- Tertiary (Purple) --- */
+  --color-tertiary:           #7C3AED;
+  --color-on-tertiary:        #FFFFFF;
+
+  /* --- Status Colors --- */
+  --color-orange:             #E58A3B;  /* Overdue / caution */
+  --color-red:                #BA1A1A;  /* Error / destructive */
+  --color-green:              #2E7D32;  /* Success */
+  --color-green-active:       #1E9A68;  /* Active/completed */
+  --color-blue:               #0077FF;  /* SKU / catalog accent */
+
+  /* --- Neutral / Grey --- */
+  --color-grey:               #6C7280;
+  --color-grey-light:         #98A1B4;
+  --color-grey-desc:          #5D6371;
+  --color-grey-label:         #5A5F70;
+  --color-grey-bg:            #E2E6F2;
+  --color-grey-shade:         #CBD3EA;
+
+  /* --- Neutral Surface --- */
+  --color-background:         #F7F8FC;  /* Scaffold bg */
+  --color-surface:            #FFFFFF;
+  --color-surface-container:  #ECEEF4;
+  --color-surface-high:       #E1E3EA;
+  --color-outline-variant:    #C4C6D0;
+
+  /* --- Absolute --- */
+  --color-black:              #0F1115;
+  --color-white:              #FFFFFF;
+
+  /* --- Dark mode surfaces (reference) --- */
+  --color-dark-surface:       #1C1F26;
+  --color-dark-primary:       #ADC6FF;
+
+  /* ============================================================
+     SEMANTIC COLOR TOKENS
+     ============================================================ */
+  --color-brand:              var(--color-primary-brand);
+  --color-action:             var(--color-primary);
+  --color-action-hover:       #1a3e76;
+  --color-danger:             var(--color-red);
+  --color-warning:            var(--color-orange);
+  --color-success:            var(--color-green-active);
+  --color-info:               var(--color-secondary);
+  --color-text-primary:       var(--color-black);
+  --color-text-secondary:     var(--color-grey-desc);
+  --color-text-hint:          var(--color-grey-light);
+  --color-text-on-dark:       var(--color-white);
+  --color-text-label:         var(--color-grey-label);
+  --color-text-link:          var(--color-primary);
+  --color-bg-page:            var(--color-background);
+  --color-bg-card:            var(--color-surface-container);
+  --color-border:             var(--color-outline-variant);
+
+  /* ============================================================
+     GRADIENT TOKENS
+     ============================================================ */
+  --gradient-brand:
+    linear-gradient(to bottom, #0F1D3A, #123368, #274381);
+  --gradient-brand-horizontal:
+    linear-gradient(to right, #0F1D3A, #123368);
+  --gradient-brand-button:
+    linear-gradient(to right, #0F1D3A, #123368);
+
+  /* ============================================================
+     TYPOGRAPHY TOKENS
+     ============================================================ */
+  --font-display:   'Poppins', sans-serif;
+  --font-body:      'Poppins', sans-serif;
+  --font-mono:      'Courier New', monospace;
+
+  /* --- Font Sizes (phone) --- */
+  --text-xs:        11px;
+  --text-sm:        12px;
+  --text-base:      14px;   /* pkFontSize */
+  --text-md:        16px;
+  --text-lg:        18px;
+  --text-xl:        20px;   /* AppBar title */
+  --text-title:     22px;   /* pkFontSizeTitle */
+  --text-2xl:       28px;
+  --text-3xl:       34px;
+  --text-4xl:       45px;
+  --text-5xl:       57px;
+
+  /* --- Font Weights --- */
+  --weight-light:     300;
+  --weight-regular:   400;
+  --weight-medium:    500;
+  --weight-semibold:  600;
+  --weight-bold:      700;
+
+  /* --- Line Heights --- */
+  --leading-tight:   1.2;
+  --leading-normal:  1.4;
+  --leading-loose:   1.6;
+
+  /* --- Letter Spacing --- */
+  --tracking-display:  -0.5px;
+  --tracking-label:     0.1px;
+  --tracking-normal:    0;
+
+  /* ============================================================
+     SPACING TOKENS
+     ============================================================ */
+  --space-1:   4px;
+  --space-2:   8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;   /* kDefaultPadding */
+  --space-6:  24px;
+  --space-8:  32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* ============================================================
+     RADIUS TOKENS
+     ============================================================ */
+  --radius-badge:   6px;   /* Status badges */
+  --radius-sm:      8px;
+  --radius-default: 16px;  /* pkDefaultRadius — buttons, inputs, tiles */
+  --radius-large:   24px;  /* pkLargeRadius — cards, dialogs, sheets */
+  --radius-chip:    28px;  /* Chips — near-pill */
+  --radius-full:    999px; /* Full pill */
+
+  /* ============================================================
+     ELEVATION / SHADOW TOKENS
+     ============================================================ */
+  --shadow-1: 0 1px 2px rgba(0,0,0,0.08), 0 1px 3px rgba(0,0,0,0.06);
+  --shadow-2: 0 2px 6px rgba(0,0,0,0.10), 0 1px 3px rgba(0,0,0,0.08);
+  --shadow-3: 0 4px 12px rgba(0,0,0,0.12), 0 2px 4px rgba(0,0,0,0.08);
+
+  /* ============================================================
+     COMPONENT SEMANTIC TOKENS
+     ============================================================ */
+  /* Buttons */
+  --btn-height:           48px;
+  --btn-padding-h:        20px;
+  --btn-padding-v:        14px;
+  --btn-radius:           var(--radius-default);
+  --btn-font-weight:      var(--weight-semibold);
+
+  /* Inputs */
+  --input-bg:             var(--color-surface-high);
+  --input-border:         var(--color-border);
+  --input-border-focus:   var(--color-primary);
+  --input-radius:         var(--radius-default);
+  --input-padding:        16px;
+
+  /* Cards */
+  --card-bg:              var(--color-bg-card);
+  --card-radius:          var(--radius-large);
+  --card-elevation:       var(--shadow-2);
+  --card-margin-v:        8px;
+
+  /* AppBar */
+  --appbar-bg:            var(--gradient-brand);
+  --appbar-fg:            var(--color-white);
+  --appbar-height:        56px;
+}
+
+/* ============================================================
+   SEMANTIC TYPE STYLES
+   ============================================================ */
+
+/* Display — Poppins, large screens / hero headings */
+.display-large {
+  font-family: var(--font-display);
+  font-size: var(--text-5xl);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-display);
+  line-height: var(--leading-tight);
+}
+
+.display-medium {
+  font-family: var(--font-display);
+  font-size: var(--text-4xl);
+  font-weight: var(--weight-regular);
+  letter-spacing: -0.25px;
+  line-height: var(--leading-tight);
+}
+
+.display-small {
+  font-family: var(--font-display);
+  font-size: var(--text-3xl);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-tight);
+}
+
+/* Headline */
+.headline-large {
+  font-family: var(--font-body);
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+}
+
+.headline-medium {
+  font-family: var(--font-body);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-normal);
+}
+
+/* Title */
+.title-large {
+  font-family: var(--font-body);
+  font-size: var(--text-title);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-normal);
+}
+
+.title-medium {
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0.05px;
+  line-height: var(--leading-normal);
+}
+
+/* Body */
+.body-large {
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-normal);
+}
+
+.body-medium {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-normal);
+}
+
+.body-small {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-loose);
+}
+
+/* Label */
+.label-large {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-label);
+}
+
+.label-medium {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-label);
+}
+
+.label-small {
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0.5px;
+}
+
+/* AppBar title */
+.appbar-title {
+  font-family: var(--font-body);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+  color: var(--color-white);
+}

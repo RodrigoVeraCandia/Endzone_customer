@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Endzone — Mobile App UI Kit</title>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<style>
+@font-face { font-family:'Poppins'; src:url('../../fonts/Poppins-Regular.ttf') format('truetype'); font-weight:400; }
+@font-face { font-family:'Poppins'; src:url('../../fonts/Poppins-Medium.ttf') format('truetype'); font-weight:500; }
+@font-face { font-family:'Poppins'; src:url('../../fonts/Poppins-SemiBold.ttf') format('truetype'); font-weight:600; }
+@font-face { font-family:'Poppins'; src:url('../../fonts/Poppins-Bold.ttf') format('truetype'); font-weight:700; }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: #2A2A35; font-family: 'Poppins', sans-serif; }
+
+@keyframes ez-spin { to { transform: rotate(360deg); } }
+
+/* Phone shell */
+.phone-shell {
+  width: 393px;
+  height: 852px;
+  border-radius: 48px;
+  background: #1A1A24;
+  box-shadow: 0 32px 80px rgba(0,0,0,0.6), inset 0 0 0 1.5px rgba(255,255,255,0.08);
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.phone-notch {
+  height: 44px;
+  background: #0F1115;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 6px;
+  flex-shrink: 0;
+}
+
+.phone-notch-pill {
+  width: 120px;
+  height: 34px;
+  background: #0F1115;
+  border-radius: 0 0 20px 20px;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.phone-screen {
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: #FFFFFF;
+  position: relative;
+}
+
+.phone-home-bar {
+  height: 34px;
+  background: #F7F8FC;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.phone-home-bar-pill {
+  width: 134px;
+  height: 5px;
+  background: #0F1115;
+  border-radius: 999px;
+  opacity: 0.2;
+}
+
+/* Status bar */
+.status-bar {
+  height: 14px;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  position: absolute;
+  top: 6px;
+  left: 0;
+  right: 0;
+  z-index: 10;
+}
+
+.status-time { font-size: 11px; font-weight: 600; color: white; font-family: 'Poppins'; }
+.status-icons { display: flex; gap: 4px; align-items: center; }
+
+/* Nav pills */
+.nav-pills {
+  display: flex;
+  gap: 8px;
+  padding: 16px 16px 0;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.nav-pill {
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-family: 'Poppins';
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  transition: all .15s;
+}
+
+.nav-pill.active {
+  background: #1E4A8A;
+  color: white;
+  border-color: #1E4A8A;
+}
+
+.nav-pill:not(.active) {
+  background: #2A2A35;
+  color: rgba(255,255,255,0.55);
+  border-color: rgba(255,255,255,0.12);
+}
+</style>
+</head>
+<body>
+
+<div id="root"></div>
+
+<script type="text/babel" src="Primitives.jsx?v=11"></script>
+<script type="text/babel" src="LoginScreen.jsx?v=11"></script>
+<script type="text/babel" src="HomeScreen.jsx?v=11"></script>
+<script type="text/babel" src="ParcelCard.jsx?v=11"></script>
+<script type="text/babel" src="CollectScreen.jsx?v=11"></script>
+
+<script type="text/babel">
+
+const SCREENS = ['login', 'home', 'parcel-mgmt', 'delivery', 'collect', 'settings'];
+const SCREEN_LABELS = {
+  login: 'Login',
+  home: 'Home',
+  'parcel-mgmt': 'Parcel Mgmt',
+  delivery: 'Delivery',
+  collect: 'Collect',
+  settings: 'Settings',
+};
+
+const MOCK_PARCELS = [
+  { orderId: 'ORD-2024-00892', slotName: 'A-12', orderDate: '2024/04/30', shipByDate: '2024/05/02', orderNumber: 'SHP-0081', ref: 'PO-441', origin: 'Shopify', channel: 'US-East', customer: 'María García', phone: '+52 55 1234 5678', address: 'Av. Reforma 255, CDMX', carrier: 'FedEx', method: 'Ground', numBox: 3, totalSku: 2, totalItem: 5, overdue: true, overdueDays: 1 },
+  { orderId: 'ORD-2024-00891', slotName: 'B-07', orderDate: '2024/04/29', shipByDate: '2024/05/01', orderNumber: 'SHP-0075', ref: 'PO-392', origin: 'Amazon', channel: 'MX', customer: 'Carlos Torres', phone: '+52 55 9876 0001', address: 'Insurgentes Sur 1602, CDMX', carrier: 'DHL', method: 'Express', numBox: 1, totalSku: 1, totalItem: 3, overdue: false },
+  { orderId: 'ORD-2024-00887', slotName: 'C-03', orderDate: '2024/04/28', shipByDate: '2024/04/30', orderNumber: 'SHP-0068', ref: 'PO-350', origin: 'MercadoLibre', channel: 'MX', customer: 'Sofía Mendez', phone: '+52 55 2345 6789', address: 'Polanco 44, CDMX', carrier: 'Estafeta', method: 'Standard', numBox: 2, totalSku: 3, totalItem: 6, overdue: true, overdueDays: 2, unfulfilled: true },
+];
+
+function SettingsScreen() {
+  const items = [
+    { label: 'Account', sub: 'Company · operator@example.com' },
+    { label: 'Language', sub: 'English (EN)' },
+    { label: 'Server', sub: 'demo.shipedge.com' },
+    { label: 'App Version', sub: 'v1.0.0.15' },
+    { label: 'Dark Mode', sub: 'Off' },
+    { label: 'Notifications', sub: 'Enabled' },
+  ];
+  return (
+    <div style={{ flex: 1, overflowY: 'auto', padding: '16px 12px', background: '#FFFFFF' }}>
+      {/* Settings group card */}
+      <div style={{
+        background: '#F7F8FC', borderRadius: 16,
+        overflow: 'hidden',
+        boxShadow: '0 1px 3px rgba(0,0,0,0.06)',
+      }}>
+        {items.map((item, i) => (
+          <React.Fragment key={i}>
+            <div style={{
+              display: 'flex', alignItems: 'center', gap: 16,
+              padding: '13px 16px', cursor: 'pointer',
+              background: '#F7F8FC',
+            }}>
+              <div style={{ flex: 1, minWidth: 0 }}>
+                <div style={{ fontFamily: 'Poppins', fontSize: 14, fontWeight: 600, color: EZ.black }}>{item.label}</div>
+                <div style={{ fontFamily: 'Poppins', fontSize: 12, color: EZ.greyDesc, marginTop: 1 }}>{item.sub}</div>
+              </div>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke={EZ.greyLight} strokeWidth="2"><polyline points="9 18 15 12 9 6"/></svg>
+            </div>
+            {i < items.length - 1 && (
+              <div style={{ height: 1, background: 'rgba(196,198,208,0.4)', marginLeft: 16 }}></div>
+            )}
+          </React.Fragment>
+        ))}
+      </div>
+
+      {/* Logout */}
+      <div style={{ padding: '20px 0 0' }}>
+        <PrimaryButton label="Logout" danger fullWidth onClick={() => {}} />
+      </div>
+    </div>
+  );
+}
+
+function DeliveryScreen() {
+  return (
+    <div style={{ flex: 1, overflowY: 'auto', padding: '10px 12px', background: '#FFFFFF' }}>
+      {MOCK_PARCELS.map((p, i) => (
+        <ParcelCard key={i} parcel={p} onTap={() => {}} />
+      ))}
+    </div>
+  );
+}
+
+function App() {
+  const [screen, setScreen] = React.useState('login');
+  const [drawerOpen, setDrawerOpen] = React.useState(false);
+  const [history, setHistory] = React.useState([]);
+
+  const navigate = (dest) => {
+    const MAP = { 50: 'parcel-mgmt', 104: 'collect', delivery: 'delivery', load: 'delivery', move: 'delivery', home: 'home', settings: 'settings', logout: 'login' };
+    const target = MAP[dest] || dest;
+    setHistory(h => [...h, screen]);
+    setScreen(target);
+  };
+
+  const goBack = () => {
+    if (history.length > 0) {
+      setScreen(history[history.length - 1]);
+      setHistory(h => h.slice(0, -1));
+    }
+  };
+
+  const screenTitles = {
+    home: null, // shows logo
+    'parcel-mgmt': 'Parcel Management',
+    delivery: 'Delivery',
+    collect: 'Collect',
+    settings: 'Settings',
+  };
+
+  const showAppBar = screen !== 'login';
+  const showBack = screen !== 'home' && history.length > 0;
+
+  const renderScreen = () => {
+    switch (screen) {
+      case 'login':      return <LoginScreen onLogin={() => navigate('home')} />;
+      case 'home':       return <HomeScreen onNavigate={navigate} />;
+      case 'parcel-mgmt': return <ParcelManagementScreen onNavigate={navigate} />;
+      case 'delivery':   return <DeliveryScreen />;
+      case 'collect':    return <CollectScreen onNavigate={navigate} />;
+      case 'settings':   return <SettingsScreen />;
+      default:           return <HomeScreen onNavigate={navigate} />;
+    }
+  };
+
+  return (
+    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '24px 16px', gap: 20 }}>
+      {/* Screen nav pills */}
+      <div className="nav-pills">
+        {SCREENS.map(s => (
+          <div key={s} className={`nav-pill ${screen === s ? 'active' : ''}`}
+            onClick={() => { setHistory([]); setScreen(s); setDrawerOpen(false); }}>
+            {SCREEN_LABELS[s]}
+          </div>
+        ))}
+      </div>
+
+      {/* Phone shell */}
+      <div className="phone-shell">
+        {/* Notch */}
+        <div style={{ height: 44, background: screen === 'login' ? EZ.dark : EZ.dark, position: 'relative', flexShrink: 0 }}>
+          <div className="phone-notch-pill"></div>
+          <div style={{ position: 'absolute', top: 14, left: 20, color: 'white', fontSize: 11, fontWeight: 600, fontFamily: 'Poppins' }}>9:41</div>
+          <div style={{ position: 'absolute', top: 14, right: 20, display: 'flex', gap: 4, alignItems: 'center' }}>
+            <svg width="14" height="10" viewBox="0 0 14 10" fill="white"><rect x="0" y="4" width="3" height="6" rx="0.5"/><rect x="4" y="2" width="3" height="8" rx="0.5"/><rect x="8" y="0" width="3" height="10" rx="0.5"/><rect x="12.5" y="1" width="1.5" height="8" rx="0.5" opacity="0.4"/></svg>
+            <svg width="14" height="10" viewBox="0 0 16 12" fill="white"><path d="M8 2.4C5.6 2.4 3.5 3.3 2 4.8L0 2.8C2.1 1 4.9 0 8 0s5.9 1 8 2.8L14 4.8c-1.5-1.5-3.6-2.4-6-2.4z"/><path d="M8 5.6c-1.7 0-3.2.6-4.3 1.6L2 5.6C3.5 4.3 5.6 3.6 8 3.6s4.5.7 6 2L12.3 7.2C11.2 6.2 9.7 5.6 8 5.6z"/><circle cx="8" cy="10" r="2"/></svg>
+            <svg width="22" height="11" viewBox="0 0 22 11" fill="none"><rect x="0.5" y="0.5" width="18" height="10" rx="2.5" stroke="white" strokeOpacity="0.35"/><rect x="1" y="1" width="14" height="9" rx="2" fill="white"/><path d="M20 3.5v4c.83-.37 1.33-1.11 1.33-2s-.5-1.63-1.33-2z" fill="white" fillOpacity="0.4"/></svg>
+          </div>
+        </div>
+
+        {/* AppBar */}
+        {showAppBar && (
+          <AppBar
+            title={screenTitles[screen] || 'Endzone'}
+            logoSrc={screen === 'home' ? '../../assets/img/ENDZONE LOGO HORIZONTAL NEGATIVE.png' : null}
+            onMenuClick={() => setDrawerOpen(true)}
+            onBack={showBack ? goBack : null}
+            storeLabel={screen === 'home' ? 'DM' : null}
+            storeBorder="#DDE8FF"
+          />
+        )}
+
+        {/* Screen content */}
+        <div style={{ flex: 1, overflow: 'hidden', display: 'flex', flexDirection: 'column', position: 'relative' }}>
+          {renderScreen()}
+
+          {/* Drawer */}
+          <DrawerMenu
+            open={drawerOpen}
+            onClose={() => setDrawerOpen(false)}
+            onNavigate={dest => { navigate(dest); }}
+            username="operator@demo.com"
+            accountName="Demo Logistics Co."
+            server="demo.shipedge.com"
+          />
+        </div>
+
+        {/* Home bar */}
+        <div className="phone-home-bar" style={{ background: '#FFFFFF' }}>
+          <div className="phone-home-bar-pill"></div>
+        </div>
+      </div>
+
+      <div style={{ color: 'rgba(255,255,255,0.3)', fontSize: 11, fontFamily: 'Poppins' }}>
+        Endzone Mobile UI Kit · Altacrest Systems
+      </div>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

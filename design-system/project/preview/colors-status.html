@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin: 0; padding: 16px; background: #F7F8FC; font-family: 'Poppins', sans-serif; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .swatch { border-radius: 12px; overflow: hidden; flex: 1; min-width: 80px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+  .swatch-color { height: 64px; }
+  .swatch-info { padding: 6px 8px; background: white; }
+  .swatch-name { font-size: 11px; font-weight: 600; color: #0F1115; }
+  .swatch-hex  { font-size: 10px; color: #6C7280; font-family: monospace; }
+  .badges { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .badge { display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px; border-radius: 6px; border: 1.5px solid; font-size: 11px; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="row">
+  <div class="swatch">
+    <div class="swatch-color" style="background:#2E7D32;"></div>
+    <div class="swatch-info"><div class="swatch-name">Success</div><div class="swatch-hex">#2E7D32</div></div>
+  </div>
+  <div class="swatch">
+    <div class="swatch-color" style="background:#1E9A68;"></div>
+    <div class="swatch-info"><div class="swatch-name">Active</div><div class="swatch-hex">#1E9A68</div></div>
+  </div>
+  <div class="swatch">
+    <div class="swatch-color" style="background:#E58A3B;"></div>
+    <div class="swatch-info"><div class="swatch-name">Warning</div><div class="swatch-hex">#E58A3B</div></div>
+  </div>
+  <div class="swatch">
+    <div class="swatch-color" style="background:#BA1A1A;"></div>
+    <div class="swatch-info"><div class="swatch-name">Error</div><div class="swatch-hex">#BA1A1A</div></div>
+  </div>
+</div>
+<div class="badges">
+  <span class="badge" style="border-color:#E58A3B;color:#E58A3B;">⚠ Overdue</span>
+  <span class="badge" style="border-color:#1E4A8A;color:#1E4A8A;">⏳ Unfulfilled</span>
+  <span class="badge" style="border-color:#1E9A68;color:#1E9A68;">✓ Completed</span>
+  <span class="badge" style="border-color:#BA1A1A;color:#BA1A1A;">✕ Error</span>
+</div>
+</body></html>

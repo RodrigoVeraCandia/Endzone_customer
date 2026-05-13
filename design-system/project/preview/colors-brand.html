@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin: 0; padding: 16px; background: #F7F8FC; font-family: 'Poppins', sans-serif; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .swatch { border-radius: 12px; overflow: hidden; flex: 1; min-width: 80px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+  .swatch-color { height: 64px; }
+  .swatch-info { padding: 6px 8px; background: white; }
+  .swatch-name { font-size: 11px; font-weight: 600; color: #0F1115; }
+  .swatch-hex  { font-size: 10px; color: #6C7280; font-family: monospace; }
+  .grad { height: 64px; border-radius: 12px 12px 0 0; background: linear-gradient(to right, #0F1D3A, #123368, #274381); }
+</style>
+</head>
+<body>
+<div class="row">
+  <div class="swatch">
+    <div class="swatch-color" style="background:#1E4A8A;"></div>
+    <div class="swatch-info"><div class="swatch-name">Primary</div><div class="swatch-hex">#1E4A8A</div></div>
+  </div>
+  <div class="swatch">
+    <div class="swatch-color" style="background:#123368;"></div>
+    <div class="swatch-info"><div class="swatch-name">Brand</div><div class="swatch-hex">#123368</div></div>
+  </div>
+  <div class="swatch">
+    <div class="swatch-color" style="background:#0F1D3A;"></div>
+    <div class="swatch-info"><div class="swatch-name">Dark</div><div class="swatch-hex">#0F1D3A</div></div>
+  </div>
+  <div class="swatch">
+    <div class="swatch-color" style="background:#274381;"></div>
+    <div class="swatch-info"><div class="swatch-name">Mid</div><div class="swatch-hex">#274381</div></div>
+  </div>
+  <div class="swatch">
+    <div class="swatch-color" style="background:#ADC6FF;"></div>
+    <div class="swatch-info"><div class="swatch-name">Container</div><div class="swatch-hex">#ADC6FF</div></div>
+  </div>
+  <div class="swatch">
+    <div class="swatch-color" style="background:#DDE8FF;"></div>
+    <div class="swatch-info"><div class="swatch-name">Sky</div><div class="swatch-hex">#DDE8FF</div></div>
+  </div>
+</div>
+<div style="margin-top:10px;">
+  <div class="swatch" style="flex:none; width:100%;">
+    <div class="grad"></div>
+    <div class="swatch-info"><div class="swatch-name">Brand Gradient</div><div class="swatch-hex">#0F1D3A → #123368 → #274381</div></div>
+  </div>
+</div>
+</body></html>
